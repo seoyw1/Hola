@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="가상의 대학생 서연우의 경영·무역·글로벌 비즈니스 포트폴리오" />
+  <meta name="theme-color" content="#123c70" />
+  <title>서연우 | Business Portfolio</title>
+  <style>
+    :root { --navy:#123c70; --blue:#2466b2; --sky:#eaf3ff; --ink:#182b43; --muted:#64748b; --white:#fff; --line:#dce7f3; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:auto; }
+    body { margin:0; font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif; color:var(--ink); background:#f7faff; line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; cursor:pointer; }
+    .fiction { background:#e8f1fb; color:#174a82; text-align:center; padding:9px 14px; font-size:13px; font-weight:700; border-bottom:1px solid #cbdced; }
+    header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
+    .nav { max-width:1100px; margin:auto; padding:15px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .logo { color:var(--navy); font-weight:900; letter-spacing:-.04em; font-size:20px; }
+    nav { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    nav a { font-size:14px; color:#43566e; font-weight:650; }
+    nav a:hover, nav a:focus { color:var(--blue); text-decoration:underline; }
+    .hero { background:linear-gradient(135deg,#123c70,#2869b5); color:#fff; }
+    .hero-inner { max-width:1100px; margin:auto; padding:88px 24px 80px; display:grid; grid-template-columns:1.5fr .8fr; gap:40px; align-items:center; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:13px; font-weight:800; opacity:.8; }
+    h1 { font-size:clamp(36px,5vw,62px); line-height:1.18; margin:14px 0 20px; letter-spacing:-.05em; }
+    .hero p { color:#e4efff; font-size:17px; max-width:650px; }
+    .hero-cta { display:inline-block; margin-top:24px; padding:12px 20px; border:1px solid #fff; border-radius:9px; font-weight:700; }
+    .hero-cta:hover { background:white; color:var(--navy); }
+    .profile-box { border:1px solid #ffffff55; background:#ffffff12; border-radius:20px; padding:28px; }
+    .profile-box .initials { font-size:68px; font-weight:900; letter-spacing:-.08em; line-height:1; margin-bottom:18px; }
+    .profile-box p { margin:7px 0; font-size:15px; }
+    main { max-width:1100px; margin:auto; padding:0 24px 70px; }
+    section { padding:66px 0 0; scroll-margin-top:85px; }
+    .section-head { margin-bottom:25px; }
+    .section-head .tag { color:var(--blue); font-size:13px; font-weight:800; letter-spacing:.1em; }
+    h2 { font-size:30px; letter-spacing:-.04em; margin:4px 0 8px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .about-card { background:white; border:1px solid var(--line); border-radius:16px; padding:26px; }
+    .about-card p { margin-top:0; }
+    .chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .chip { padding:7px 12px; border-radius:99px; background:var(--sky); color:#174a82; font-size:13px; font-weight:700; }
+    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+    .project-top { min-height:155px; background:linear-gradient(145deg,#dcecff,#f4f8ff); padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+    .project-num { color:var(--blue); font-size:13px; font-weight:800; letter-spacing:.12em; }
+    .project-top h3 { font-size:21px; line-height:1.35; margin:15px 0 0; letter-spacing:-.035em; }
+    .project-content { padding:20px; display:flex; flex-direction:column; flex:1; }
+    .project-content p { color:var(--muted); margin:0 0 17px; font-size:14px; }
+    .detail-btn { margin-top:auto; border:0; background:var(--navy); color:white; border-radius:9px; padding:11px 14px; font-weight:750; }
+    .detail-btn:hover { background:#2466b2; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .skill { background:white; border:1px solid var(--line); padding:23px; border-radius:15px; }
+    .skill h3 { color:var(--navy); margin:0 0 10px; }
+    .skill p { color:var(--muted); margin:0; font-size:14px; }
+    .timeline { border-left:2px solid #b8d1ee; padding-left:24px; margin-left:7px; }
+    .record { position:relative; margin-bottom:25px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; }
+    .record::before { content:""; position:absolute; left:-32px; top:25px; width:12px; height:12px; border-radius:50%; background:var(--blue); border:3px solid #f7faff; }
+    .record .date { color:var(--blue); font-size:13px; font-weight:800; }
+    .record h3 { margin:4px 0; }
+    .record p { color:var(--muted); margin:5px 0 0; font-size:14px; }
+    .contact { background:var(--navy); color:white; border-radius:18px; padding:30px; display:flex; justify-content:space-between; gap:20px; align-items:center; flex-wrap:wrap; }
+    .contact p { color:#dcecff; margin:6px 0 0; }
+    .contact a { display:inline-block; padding:12px 17px; border-radius:9px; background:white; color:var(--navy); font-weight:800; }
+    footer { text-align:center; color:var(--muted); padding:30px 20px; font-size:13px; }
+    .modal-backdrop { position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; padding:20px; background:#071a30bb; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(650px,100%); max-height:85vh; overflow:auto; background:white; border-radius:18px; padding:28px; }
+    .modal h2 { color:var(--navy); margin-top:0; }
+    .modal p, .modal li { color:#4c6077; }
+    .modal-close { float:right; border:1px solid var(--line); background:white; color:var(--navy); border-radius:8px; padding:8px 12px; font-weight:700; }
+    @media(max-width:850px) { .hero-inner { grid-template-columns:1fr; padding:60px 24px; } .projects,.skills-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:600px) { .nav { align-items:flex-start; flex-direction:column; padding:14px 18px; } nav { gap:13px; } nav a { font-size:13px; } .hero-inner { padding:46px 18px; } main { padding:0 18px 50px; } section { padding-top:48px; } h2 { font-size:26px; } .projects,.skills-grid { grid-template-columns:1fr; } .profile-box { padding:22px; } .contact { padding:24px; } }
+  </style>
+</head>
+<body>
+  <div class="fiction">※ 본 웹사이트의 인물, 프로젝트, 경력, 대회 및 기업 관련 이력은 모두 포트폴리오 제작을 위한 가상의 설정입니다.</div>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#home" aria-label="홈">SEO YEONWOO</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#skills">역량</a><a href="#records">활동기록</a><a href="#contact">연락처</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Business · Trade · Global</div>
+        <h1>세계를 연결하는<br>비즈니스의 가능성</h1>
+        <p>시장과 사람, 아이디어를 연결해 새로운 기회를 발견하는 대학생 서연우입니다. 데이터 기반의 사고와 협업으로 지속가능한 비즈니스 가치를 만들고자 합니다.</p>
+        <a class="hero-cta" href="#projects">프로젝트 살펴보기 ↓</a>
+      </div>
+      <div class="profile-box">
+        <div class="initials">SYW.</div>
+        <p><strong>서연우</strong> · 가상의 대학생</p>
+        <p>가톨릭대학교 경영학과</p>
+        <p>관심 분야 : 국제무역 · 시장분석 · ESG</p>
+      </div>
+    </div>
+  </section>
+  <main>
+    <section id="about">
+      <div class="section-head"><div class="tag">01 · ABOUT</div><h2>소개</h2><p>배움에서 실행으로, 실행에서 가치로.</p></div>
+      <div class="about-card">
+        <p>안녕하세요, 가톨릭대학교 경영학과에서 경영의 기초와 글로벌 시장의 흐름을 배우고 있는 서연우입니다. 다양한 관점으로 문제를 바라보고, 분석한 내용을 실행 가능한 아이디어로 구체화하는 데 관심이 있습니다.</p>
+        <p>국제 비즈니스 환경에서 시장과 고객을 이해하고, 팀의 협업을 통해 지속가능한 성장에 기여하는 인재를 목표로 합니다. 새로운 도전을 통해 배우고 기록하며 성장하고 있습니다.</p>
+        <div class="chips"><span class="chip">Global Business</span><span class="chip">Market Research</span><span class="chip">Communication</span><span class="chip">ESG</span></div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="section-head"><div class="tag">02 · PROJECTS</div><h2>프로젝트</h2><p>기획부터 분석, 실행 전략까지 연결한 가상 프로젝트입니다.</p></div>
+      <div class="projects">
+        <article class="project">
+          <div class="project-top"><div class="project-num">PROJECT 01</div><h3>글로벌 시장 진출 전략<br>리서치</h3></div>
+          <div class="project-content"><p>신흥시장 소비 트렌드를 조사하고 시장 진출 가능성을 검토한 팀 프로젝트.</p><button class="detail-btn" data-project="0">상세보기</button></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><div class="project-num">PROJECT 02</div><h3>친환경 공급망<br>아이디어 제안</h3></div>
+          <div class="project-content"><p>공급망의 지속가능성을 고려한 운영 개선 아이디어와 지표를 제안.</p><button class="detail-btn" data-project="1">상세보기</button></div>
+        </article>
+        <article class="project">
+          <div class="project-top"><div class="project-num">PROJECT 03</div><h3>브랜드 콘텐츠 &<br>디지털 캠페인</h3></div>
+          <div class="project-content"><p>고객 페르소나와 콘텐츠 전략을 바탕으로 캠페인 실행안을 설계.</p><button class="detail-btn" data-project="2">상세보기</button></div>
+        </article>
+      </div>
+    </section>
+    <section id="skills">
+      <div class="section-head"><div class="tag">03 · SKILLS</div><h2>역량</h2><p>프로젝트를 수행하며 활용한 핵심 역량과 도구.</p></div>
+      <div class="skills-grid">
+        <div class="skill"><h3>시장·데이터 분석</h3><p>자료 조사, 경쟁 환경 분석, 소비자 트렌드 정리 및 데이터 기반 인사이트 도출.</p></div>
+        <div class="skill"><h3>기획 & 문제 해결</h3><p>문제 정의, 아이디어 구조화, 실행 단계와 성과지표 설계.</p></div>
+        <div class="skill"><h3>협업 & 커뮤니케이션</h3><p>팀 프로젝트 진행, 역할 조율, 발표자료 제작과 의견 전달.</p></div>
+        <div class="skill"><h3>문서 도구</h3><p>PowerPoint, Excel, Word를 활용한 분석과 보고서 작성.</p></div>
+        <div class="skill"><h3>디지털 콘텐츠</h3><p>콘텐츠 기획, 메시지 구성, 기본적인 SNS 캠페인 설계.</p></div>
+        <div class="skill"><h3>글로벌 관점</h3><p>국제무역과 해외시장, 문화적 차이를 고려한 비즈니스 접근.</p></div>
+      </div>
+    </section>
+    <section id="records">
+      <div class="section-head"><div class="tag">04 · RECORD</div><h2>활동기록</h2><p>학업과 대외활동을 통해 쌓아온 가상의 경험입니다.</p></div>
+      <div class="timeline">
+        <article class="record"><div class="date">2026 · 가상</div><h3>상상회사 인턴</h3><p>사업 기획팀 인턴으로 시장 조사, 경쟁사 분석, 주간 보고서 작성 및 아이디어 회의 지원.</p></article>
+        <article class="record"><div class="date">2026 · 가상</div><h3>이리저리 챌린지 참가</h3><p>팀 기반 비즈니스 아이디어 챌린지 참가. 문제 정의, 제안서 구성, 발표 피칭 경험.</p></article>
+        <article class="record"><div class="date">2025–2026 · 가상</div><h3>경영학과 프로젝트 활동</h3><p>시장조사 및 전략 기획 관련 수업 프로젝트 수행, 팀 발표와 분석 보고서 작성.</p></article>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="section-head"><div class="tag">05 · CONTACT</div><h2>연락처</h2><p>새로운 기회와 협업에 열려 있습니다.</p></div>
+      <div class="contact"><div><h3>함께 새로운 가능성을 찾아요.</h3><p>가상 포트폴리오 문의 및 협업 연락</p></div><a href="mailto:seoha@example.com">seoha@example.com</a></div>
+    </section>
+  </main>
+  <footer>© 2026 SEO YEONWOO · Fictional Portfolio Demo · 모든 이력은 가상입니다.</footer>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><button class="modal-close" id="closeModal" aria-label="상세 보기 닫기">닫기 ✕</button><div id="modalBody"></div></div>
+  </div>
+  <script>
+    const projectDetails = [
+      {title:'글로벌 시장 진출 전략 리서치', intro:'가상의 소비재 브랜드가 신규 해외시장에 진출하는 상황을 설정하고 시장 환경과 고객 수요를 분석했습니다.', points:['시장 규모와 소비 트렌드에 관한 공개 자료를 조사하고 핵심 정보를 요약했습니다.','경쟁 브랜드의 포지셔닝과 채널 전략을 비교해 차별화 기회를 정리했습니다.','시장 진입 옵션을 비교하고 초기 검증 단계의 실행안을 제안했습니다.'], outcome:'시장 조사 결과를 바탕으로 타깃 고객, 핵심 메시지, 유통 채널을 포함한 전략 제안서를 구성했습니다.'},
+      {title:'친환경 공급망 아이디어 제안', intro:'기업 운영 과정에서 환경적 영향을 줄일 수 있는 개선 방향을 가상으로 설계한 프로젝트입니다.', points:['공급망 단계별 개선 기회를 조사하고 이해관계자를 정리했습니다.','친환경 포장과 운송 효율 개선을 위한 아이디어를 비교했습니다.','실행 여부를 점검할 수 있는 비용·환경·운영 지표 초안을 설계했습니다.'], outcome:'실행 난이도와 기대효과를 함께 고려한 단계별 제안 및 측정 지표 초안을 발표했습니다.'},
+      {title:'브랜드 콘텐츠 & 디지털 캠페인', intro:'가상의 브랜드 인지도 제고를 목표로 온라인 콘텐츠 캠페인을 기획했습니다.', points:['타깃 고객 페르소나와 고객 관심 주제를 정의했습니다.','콘텐츠 주제, 게시 일정, 채널별 메시지 톤을 설계했습니다.','참여와 도달을 점검하기 위한 캠페인 지표를 제안했습니다.'], outcome:'콘텐츠 시안과 캠페인 운영 계획을 발표 자료로 정리해 팀 피드백을 반영했습니다.'}
+    ];
+    const backdrop=document.getElementById('modalBackdrop');
+    const body=document.getElementById('modalBody');
+    document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
+      const p=projectDetails[Number(button.dataset.project)];
+      body.innerHTML=`<h2 id="modalTitle">${p.title}</h2><p>${p.intro}</p><h3>주요 진행 내용</h3><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul><h3>결과</h3><p>${p.outcome}</p><p><strong>※ 프로젝트 내용과 결과는 모두 가상으로 작성되었습니다.</strong></p>`;
+      backdrop.classList.add('open'); document.getElementById('closeModal').focus();
+    }));
+    function closeModal(){backdrop.classList.remove('open');}
+    document.getElementById('closeModal').addEventListener('click',closeModal);
+    backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+  </script>
+</body>
+</html>
